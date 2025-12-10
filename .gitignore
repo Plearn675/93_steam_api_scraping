@@ -1,0 +1,25 @@
+# Python-specific additions
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# IDE/Editor files
+.idea/
+.vscode/
+
+# Project Data/Output
+data/
+output/
+*.csv
+*.json
+
+# API Keys/Secrets
+.env
+keys.py
+secrets.ini
