@@ -21,13 +21,23 @@ def fetch_and_process_data():
     for app_id in app_ids:
         details = get_app_details(app_id)
         if details:
-            # Simple extraction: name, release date, price (in USD)
+            # 1. Check if the game is free
+            is_free = details.get('is_free', False)
+
+            # 2. Determine price based on 'is_free' flag
+            if is_free:
+                price_display = "Free"
+            else:
+                # If not free, try to get the formatted price. If price_overview doesn't exist, use 'N/A'.
+                price_overview = details.get('price_overview', {})
+                price_display = price_overview.get('initial_formatted', 'N/A')
+
             extracted_data = {
                 'app_id': app_id,
                 'name': details.get('name'),
                 'release_date': details.get('release_date', {}).get('date'),
                 'developers': ", ".join(details.get('developers', [])),
-                'price_usd': details.get('price_overview', {}).get('initial_formatted'),
+                'price_usd': price_display,  # <-- CORRECTED LINE
             }
             all_game_data.append(extracted_data)
             print(f"Successfully fetched data for App ID: {app_id}")
